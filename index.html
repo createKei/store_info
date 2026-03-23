@@ -353,13 +353,14 @@
 
     .contact-item {
       display: flex;
-      gap: 1rem;
+      align-items: center;
+      gap: 10px;
     }
 
     .contact-icon {
       flex-shrink: 0;
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 24px;
+      height: 24px;
       color: #16a34a;
       margin-top: 0.25rem;
     }
@@ -378,8 +379,9 @@
       color: #16a34a;
       text-decoration: none;
       font-weight: 600;
-      display: inline-block;
+      display: block;
       margin-top: 0.5rem;
+      margin-bottom: 5px;
     }
 
     .contact-details a:hover {
@@ -398,6 +400,32 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    /* ── Compliance Footer ── */
+    .compliance-footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-compliance {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #16a34a;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-compliance:hover {
+      color: #15803d;
     }
 
     /* Responsive */
@@ -497,6 +525,20 @@
         </div>
       </div>
     </div>
+
+    <!-- Compliance Footer -->
+    <div class="compliance-footer">
+      <!--
+        INSTRUCTIONS: Replace the href below with your actual Google Drive folder link.
+        See setup instructions provided separately.
+      -->
+      <a
+        href="https://drive.google.com/drive/folders/1EhIRE5TTv9-EUe8vWJjdPzCsPaBCOj9u?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-compliance"
+      >Compliance</a>
+    </div>
   </div>
 
   <!-- Store Info Modal -->
@@ -559,32 +601,6 @@
             </div>
           </div>
 
-          <style>
-            .contact-item {
-              display: flex;
-              /* アイコンと詳細を横並びにする */
-              align-items: center;
-              /* アイコンと文字を縦方向に中央揃え */
-              gap: 10px;
-              /* アイコンとテキストの間隔 */
-            }
-
-            .contact-details a {
-              display: block;
-              /* 電話番号を縦に並べる */
-              margin-bottom: 5px;
-              /* 番号間のスペース */
-            }
-
-            .contact-icon {
-              width: 24px;
-              height: 24px;
-              flex-shrink: 0;
-              /* アイコンのサイズを固定 */
-            }
-          </style>
-
-
           <!-- Map -->
           <div class="map-container">
             <iframe
@@ -595,37 +611,33 @@
         </div>
       </div>
     </div>
+  </div>
 
-    <script>
-      function verifyAge(isOfAge) {
-        if (isOfAge) {
-          document.getElementById('ageVerification').classList.add('hidden');
-          document.getElementById('mainContent').style.display = 'block';
-        } else {
-          window.location.href = 'https://www.google.com';
-        }
+  <script>
+    function verifyAge(isOfAge) {
+      if (isOfAge) {
+        document.getElementById('ageVerification').classList.add('hidden');
+        document.getElementById('mainContent').style.display = 'block';
+      } else {
+        window.location.href = 'https://www.google.com';
       }
+    }
 
-      function shopOnline() {
-        // Replace this URL with your actual point of sale terminal URL
-        window.open('https://your-pos-terminal-url.com', '_blank');
+    function showStoreInfo() {
+      document.getElementById('storeModal').classList.remove('hidden');
+    }
+
+    function closeStoreInfo() {
+      document.getElementById('storeModal').classList.add('hidden');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('storeModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeStoreInfo();
       }
-
-      function showStoreInfo() {
-        document.getElementById('storeModal').classList.remove('hidden');
-      }
-
-      function closeStoreInfo() {
-        document.getElementById('storeModal').classList.add('hidden');
-      }
-
-      // Close modal when clicking outside
-      document.getElementById('storeModal').addEventListener('click', function (e) {
-        if (e.target === this) {
-          closeStoreInfo();
-        }
-      });
-    </script>
+    });
+  </script>
 </body>
 
 </html>
